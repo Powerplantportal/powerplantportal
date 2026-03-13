@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Corporate Information Portal</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  background:#f4f8f4;
+}
+
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Justified paragraphs */
+p {
+  text-align: justify;
+  line-height: 1.6;
+}
+
+/* HEADER */
+.header{
+  background:#2f6f4f;
+  color:white;
+  padding:22px;
+  text-align:center;
+  position:relative;
+  font-size:30px;
+  font-weight:600;
+}
+
+/* CLOCK */
+.clock{
+  position:absolute;
+  left:15px;
+  top:15px;
+  font-size:12px;
+  background:rgba(255,255,255,0.25);
+  padding:4px 8px;
+  border-radius:6px;
+  text-align:center;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#6bbf8f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
+  position:relative;
+  flex-wrap: wrap;
+}
+
+.navbar a,
+.dropbtn{
+  color:white;
+  padding:14px 26px;
+  font-size:15px;
+  text-decoration:none;
+  background:none;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+}
+
+.navbar a:hover,
+.dropdown:hover .dropbtn{
+  background:#4fa574;
+  border-radius:4px;
+}
+
+/* DROPDOWN */
+.dropdown{
+  position:relative;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  background:white;
+  min-width:220px;
+  box-shadow:0 5px 12px rgba(0,0,0,0.25);
+  border-radius:4px;
+  z-index: 100;
+}
+
+.dropdown-content a{
+  color:#333;
+  padding:12px 16px;
+  display:block;
+}
+
+.dropdown-content a:hover{
+  background:#e8f5ec;
+}
+
+.dropdown:hover .dropdown-content{
+  display:block;
+}
+
+/* SEARCH */
+#searchBox{
+  display:none;
+  position:absolute;
+  right:10px;
+  top:50px;
+  background:white;
+  padding:5px 10px;
+  border-radius:4px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
+  z-index:200;
+}
+
+#searchBox input{
+  border:1px solid #ccc;
+  padding:5px 8px;
+  width:200px;
+  border-radius:4px;
+}
+
+/* CONTENT */
+.container{
+  padding:40px;
+  max-width:1000px;
+  margin:auto;
+  background:white;
+  margin-top:30px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  border-radius:6px;
+}
+
+h2{
+  color:#2f6f4f;
+}
+
+/* FOOTER */
+.footer{
+  background:#2f6f4f;
+  color:white;
+  text-align:center;
+  padding:14px;
+  margin-top:40px;
+}
+
+/* BACK TO TOP BUTTON */
+#topBtn {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99;
+  font-size: 16px;
+  border: none;
+  outline: none;
+  background-color: #2f6f4f;
+  color: white;
+  cursor: pointer;
+  padding: 12px 18px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: background 0.3s;
+}
+
+#topBtn:hover {
+  background-color: #4fa574;
+}
+
+@media(max-width:768px){
+  .navbar{
+    flex-direction:column;
+  }
+  #searchBox{
+    top:90px;
+    right:10px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+  <div class="clock" id="clock"></div>
+  Plant Information Portal
+  Engro Energy Thar
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+  <a href="#">Home</a>
+
+  <!-- Main Topics -->
+
+  <div class="dropdown">
+    <button class="dropbtn">⚙️ Main Topics ▾</button>
+    <div class="dropdown-content">
+      <a href="#boiler">Boiler</a>
+      <a href="#turbine">Turbine</a>
+      <a href="#generator">Generator</a>
+      <a href="#water">Water Treatment</a>
+      <a href="#coal">Coal & Ash Handling</a>
+      <a href="#transformer">Transformers</a>
+      <a href="#auxboiler">Auxiliary Boiler</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn">🧪 Related Topics ▾</button>
+    <div class="dropdown-content">
+      <a href="#plc">PLC vs DCS</a>
+      <a href="#rankine">Rankine Cycle</a>
+      <a href="#ets">Turbine ETS & TSI</a>
+      <a href="#eh">EH Oil</a>
+      <a href="#seal">Seal Oil</a>
+      <a href="#mainoil">Main Oil</a>
+      <a href="#interlock">Interlock & Protections</a>
+      <a href="#chemical">Chemical Dosing</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn">🦺 Safety ▾</button>
+    <div class="dropdown-content">
+      <a href="#ppe">PPE Requirements</a>
+      <a href="#ptw">Permit To Work</a>
+      <a href="#loto">LOTO System</a>
+      <a href="#nearmiss">Near Miss Reporting</a>
+      <a href="#emergency">Emergency Response</a>
+      <a href="#fire">Fire Protection</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn">🔬 NDT ▾</button>
+    <div class="dropdown-content">
+      <a href="#ut">Ultrasonic Testing</a>
+      <a href="#rt">Radiographic Testing</a>
+      <a href="#mt">Magnetic Particle Testing</a>
+      <a href="#pt">Dye Penetrant Testing</a>
+      <a href="#vt">Visual Testing</a>
+    </div>
+  </div>
+
+<a href="#contact">Contact Us</a>
+
+  <!-- Search Icon -->
+
+<button onclick="toggleSearch()" style="background:none;border:none;color:white;font-size:18px;cursor:pointer;padding:14px 10px;">🔍</button>
+
+</div>
+
+<!-- Search Box -->
+
+<div id="searchBox">
+  <input type="text" placeholder="Search topics...">
+</div>
+
+<!-- CONTENT -->
+
+<div class="container">
+  <h2>Welcome</h2>
+  <p>
+    <h>Welcome to the Corporate Information Portal, your central hub for
+    technical resources and guidance on industrial systems and power plant engineering.
+    This platform provides in-depth insights into boilers, turbines, generators, auxiliary
+    systems, water treatment, coal handling, electrical systems, safety protocols, and
+    non-destructive testing (NDT) methodologies.</h> 
+  </p>
+</div>
+
+<!-- MAIN TOPICS -->
+
+<h2 id="boiler">Boiler</h2>
+<p>
+A boiler converts water into steam using heat. Boiler systems include furnace, economizer,
+superheater, reheater, and air preheater.
+</p>
+
+<h2 id="turbine">Turbine</h2>
+<p>
+A steam turbine converts steam energy into mechanical energy. Includes HP, IP, LP
+sections, governing, lube oil, and protection systems.
+</p>
+
+<h2 id="generator">Generator</h2>
+<p>
+Converts turbine mechanical energy to electrical energy via electromagnetic induction.
+</p>
+
+<h2 id="water">Water Treatment</h2>
+<p>
+Water treatment ensures boiler and cooling water is free from impurities.
+Includes DM, RO, deaerator, and chemical dosing systems.
+</p>
+
+<h2 id="coal">Coal & Ash Handling</h2>
+<p>
+<p><h2>Overview of Coal Handling System</h2></p>
+<h2><p>General</p></h2>
+<h>Coal yards, each of which is 73m wide, 264m long and 12m high. The two yards have a total capacity of 19.5×104t and can feed 2×330MW units of the plant for 15d. In addition, another temporary storage yard with coal stacking height of 12m, which can store 19.5×104 t of coals and feed the 2×330MW units for 15d, No more than 15 days because it burns high volatile coal, may occur due to spontaneous combustion, coal yard is equipped with bucket wheel stacker and reclaimer boom length of 27.5m, stacking output of 1,200t/h and a reclaiming output of 860t/h.
+Coal vehicle carrying capacity of 30t. Full load consumption 13,435.2t/d of coals. Maximum particle size of coals from the mine is 350mm. Annual capacity of  416.8×104t, unloading trench provided with 14 portions, with span of 84m effective length. Unloading capacity appx 3,725t, which can meet 6.65h coal demands of the whole plant.  Unloading coal feeder capacity 100-1200t/h adjustable</h>
+</p>
+Coal unloading station→C-1AB belt conveyor →C-2AB belt conveyor→C-3A belt conveyor→No.1 bucket wheel stacker and reclaimer →No.1 or 2 coal yard;
+Coal unloading station →C-1AB belt conveyor→C-2AB belt conveyor→C-4AB belt conveyor→C-5AB belt conveyor→screening and crushing equipment →C-6AB belt conveyor→C-7AB belt conveyor→ coal bunkers
+
+<h3><p>The limestone operation process is as follows:</p></h3>
+Vibrating feeder →L-1AB→ limestone silo →conveyor with electronic belt scale → column mill→bucket elevator→V-shape powder concentrator → (unsatisfied limestones go back to the column mill)
+
+<p> The belt conveyor is composed of parts such as belt, drive unit, pulley, roller, tensioning device, frame, hopper, guide chute, cleaner and discharger</p>
+1. head hopper; 2. frame; 3. head cleaner; 4. drive pulley;  5. safety device; 6. belt; 7. bearing roller; 8. cushion idler; 9. guide chute; 10. bend pulley; 11. spiral tensioning device; 12. tail frame; 13. return belt cleaner; 14. return roller; 15. middle frame; 16. motor; 17. hydraulic coupler; 18. brake; 19. reducer; 20. coupling.
+
+<p><h3>Precautions for Safe Operation of Belt Conveyors</h3></p>
+
+<h2 id="transformer">Transformers</h2>
+<p>
+Step-up and step-down voltage transformers for power generation and auxiliary supply.
+</p>
+
+<h2 id="auxboiler">Auxiliary Boiler</h2>
+<p>
+Auxiliary boilers supply steam during plant startup for heating, fuel atomization, etc.
+</p>
+
+<!-- RELATED TOPICS -->
+
+<h2 id="plc">PLC vs DCS</h2>
+<p>
+PLC is used for discrete control, DCS for continuous process control in plants.
+</p>
+
+<h2 id="rankine">Rankine Cycle</h2>
+<p>
+Thermodynamic cycle of pumping, heating, expansion in turbine, and condensation.
+Boiler – Rankine Cycle (Steam Power Cycle)
+<p>W_{net} = W_{turbine} - W_{pump}</p>
+The basic thermodynamic cycle used in steam power plants. It converts heat energy from fuel into mechanical energy in the turbine. 
+Boiler → Turbine → Condenser → Feed Pump → Boiler
+   ↑                                           ↓
+   └── Steam Cycle ──┘
+
+Boiler – Rankine Cycle 
+W_{net} = W_{turbine} - W_{pump}
+The Rankine Cycle is the fundamental steam power generation cycle used in thermal power plants. It converts heat energy from fuel into mechanical energy in the turbine, which is then converted into electrical energy by the generator.
+
+Main Components of Rankine Cycle
+The boiler converts feedwater into high-pressure steam using heat produced from fuel combustion.
+
+<p>1. Boiler</p>
+Process in Boiler
+Feedwater enters the economizer.
+Water flows to the steam drum.
+Circulates through water wall tubes.
+Heat from the furnace converts water into saturated steam.
+Steam passes through the superheater to become superheated steam.
+Typical Conditions
+Pressure: 150–250 bar
+Temperature: 540–570°C
+
+<p>2. Turbine</p>
+The turbine converts thermal energy of steam into mechanical rotational energy.
+Process
+High-pressure steam enters the HP turbine.
+Steam expands across turbine blades.
+Then flows through IP and LP turbines.
+Turbine shaft rotates and drives the generator.
+Energy Conversion:
+Heat Energy → Kinetic Energy → Mechanical Energy
+
+<p>3. Condenser</p>
+The condenser converts exhaust steam from the turbine into water.
+Process
+Exhaust steam enters the condenser.
+Cooling water removes heat.
+Steam condenses into condensate water.
+Condensate collects in the hotwell.
+Advantages
+Maintains vacuum pressure
+Improves turbine efficiency
+Allows water to be reused
+Typical Vacuum: −0.9 bar
+
+<p>4. Feedwater Pump </p>
+Function:
+The pump increases the pressure of condensate water and sends it back to the boiler.
+Process
+Condensate from hotwell
+Through LP heaters
+To deaerator
+Through boiler feed pump (BFP)
+Through HP heaters
+Back to boiler
+
+Rankine Cycle Flow in Power Plant
+Boiler: Water converts to high-pressure steam
+Turbine: Steam expands and produces mechanical power
+Condenser: Steam converts back to water
+Pump: Water is pressurized and returned to boiler
+The cycle then repeats continuously.
+
+Boiler → Turbine → Condenser → Pump → Boiler
+
+Boiler → Superheater → Main Steam Line →
+HP Turbine → IP Turbine → LP Turbine →
+Condenser → Hotwell → CEP → LP Heater →
+Deaerator → Boiler Feed Pump → HP Heater → Economizer → Boiler
+
+<p>Importance of Rankine Cycle</p>
+Enables continuous energy conversion
+Efficiency improved with regenerative heaters and reheating
+
+<h2 id="ets">Turbine ETS & TSI</h2>
+<p>
+Turbine Electro-Hydraulic and Trip Systems control turbine speed and load.
+</p>
+
+<h2 id="eh">EH Oil</h2>
+<p>
+Electro-Hydraulic system provides precise pressure for turbine governing valves.
+</p>
+
+<h2 id="seal">Seal Oil</h2>
+<p>
+Seal oil system prevents steam or process fluid leaks from turbine shaft seals.
+</p>
+
+<h2 id="mainoil">Main Oil</h2>
+<p>
+Main lubrication oil system provides turbine and generator bearings with clean oil.
+</p>
+
+<h2 id="interlock">Interlock & Protections</h2>
+<p>
+Interlocks and protection systems safeguard equipment from unsafe conditions.
+</p>
+
+<h2 id="chemical">Chemical Dosing</h2>
+<p>
+Chemical dosing systems maintain water quality by adding precise amounts of chemicals for pH control, scaling prevention, and corrosion protection.
+</p>
+
+<h3>Chemical Dosing Equipment</h3>
+<table style="width:100%; border-collapse: collapse; text-align:left;">
+  <tr style="background:#2f6f4f; color:white;">
+    <th>Chemical Name</th>
+    <th>Purpose</th>
+    <th>Equipment</th>
+  </tr>
+  
+  <tr>
+    <td>FeCl3 Dosing Pump</td>
+    <td>Coagulation</td>
+    <td>Automatic operation</td>
+  </tr>
+  <tr>
+    <td>Sulfuric Acid</td>
+    <td>Maintain pH</td>
+    <td>To maintain pH in mechanical clarifier at outlet header</td>
+  </tr>
+  <tr>
+    <td>Lime powder</td>
+    <td>Reduce hardness</td>
+    <td>To reduce hardness of water in mechanical clarifier at outlet header</td>
+  </tr>
+  <tr>
+    <td>NaOH</td>
+    <td>Maintain pH</td>
+    <td>To maintain pH in mechanical clarifier at outlet header</td>
+  </tr>
+  <tr>
+    <td>Phosphate</td>
+    <td>Maintain pH</td>
+    <td>To maintain pH in steam drum</td>
+  </tr>
+  <tr>
+    <td>Sulfuric Acid</td>
+    <td>Maintain pH</td>
+    <td>To maintain pH in mechanical clarifier at outlet header</td>
+  </tr>
+  <tr>
+    <td>Sulfuric Acid</td>
+    <td>Maintain pH</td>
+    <td>To maintain pH in mechanical clarifier at outlet header</td>
+  </tr>
+  <tr>
+    <td>Sulfuric Acid</td>
+    <td>Maintain pH</td>
+    <td>To maintain pH in mechanical clarifier at outlet header</td>
+  </tr>
+  <tr>
+    <td>Sulfuric Acid</td>
+    <td>Maintain pH</td>
+    <td>To maintain pH in mechanical clarifier at outlet header</td>
+  </tr>
+  <tr>
+    <td>NaOH Dosing Pump</td>
+    <td>pH Adjustment</td>
+    <td>Manual / Auto control</td>
+  </tr>
+</table>
+
+<!-- SAFETY -->
+
+<h2 id="ppe">PPE Requirements</h2>
+<p>Helmet, gloves, safety shoes, goggles, and hearing protection.</p>
+
+<h2 id="ptw">Permit To Work</h2>
+<p>Formal safety procedure to control hazardous work like maintenance or hot work.</p>
+
+<h2 id="loto">LOTO System</h2>
+<p>Lock Out Tag Out isolates energy sources during maintenance.</p>
+
+<h2 id="nearmiss">Near Miss Reporting</h2>
+<p>Reports unsafe conditions that could have caused accidents.</p>
+
+<h2 id="emergency">Emergency Response</h2>
+<p>Procedures to respond safely to fire, injury, or plant incidents.</p>
+
+<h2 id="fire">Fire Protection</h2>
+<p>Fire detection, alarm, and suppression systems for industrial plants.</p>
+
+<!-- NDT -->
+
+<h2 id="ut">Ultrasonic Testing (UT)</h2>
+<p>Uses high frequency sound waves to detect internal flaws in pipes or vessels.</p>
+
+<h2 id="rt">Radiographic Testing (RT)</h2>
+<p>Uses X-rays or gamma rays to inspect welds and detect defects.</p>
+
+<h2 id="mt">Magnetic Particle Testing (MT)</h2>
+<p>Detects surface and near-surface cracks in ferromagnetic materials.</p>
+
+<h2 id="pt">Dye Penetrant Testing (PT)</h2>
+<p>Liquid dye penetrates cracks and becomes visible with developer.</p>
+
+<h2 id="vt">Visual Testing (VT)</h2>
+<p>Inspection of components and welds using visual methods.</p>
+
+<!-- CONTACT -->
+
+<div class="container" id="contact">
+<h2>Contact Us</h2>
+<p>
+For inquiries, technical support, or feedback, you can reach us via:
+</p>
+<ul>
+<li><strong>Email:</strong> support@gmail.com</li>
+<li><strong>Phone:</strong> +92-340-3237333</li>
+<li><strong>Address:</strong> Engro Energy Thar, Islamkot, Pakistan</li>
+</ul>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+© 2026 Corporate Information Portal
+Desinged by Zahid Ali Jumani
+Operation Department Engro Energy Thar
+</div>
+
+<!-- BACK TO TOP BUTTON -->
+
+<button onclick="topFunction()" id="topBtn" title="Go to top">⬆ Top</button>
+
+<!-- SCRIPTS -->
+
+<script>
+/* CLOCK */
+function updateClock(){
+  let now = new Date();
+  let options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+  let date = now.toLocaleDateString(undefined, options);
+  let time = now.toLocaleTimeString();
+  document.getElementById("clock").innerHTML = date + "<br>" + time;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* TOP BUTTON */
+let topButton = document.getElementById("topBtn");
+window.onscroll = function() {
+  if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+    topButton.style.display = "block";
+  } else {
+    topButton.style.display = "none";
+  }
+};
+function topFunction() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* SEARCH BOX TOGGLE */
+function toggleSearch(){
+  let box = document.getElementById("searchBox");
+  if(box.style.display === "block"){
+    box.style.display = "none";
+  }else{
+    box.style.display = "block";
+    box.querySelector('input').focus();
+  }
+}
+</script>
+
+</body>
+</html>
